@@ -9,7 +9,7 @@ const CHAT_ID = process.env.TELEGRAM_CHAT_ID;
 
 app.disable('x-powered-by');
 app.use(express.json({ limit: '20kb' }));
-app.use(express.static(path.join(__dirname, '..')));
+app.use(express.static(__dirname));
 
 const recent = new Map();
 app.post('/api/order', async (req, res) => {
